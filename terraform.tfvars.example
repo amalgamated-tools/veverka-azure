@@ -24,6 +24,4 @@
 # cloudflare_tunnel_token   = "xxxxxxxx-xxxxx-xxxxx"
 # location                  = "East US"
 # k3s_token                 = "K1234567890abcdefg::server:xxx"
-# postgresql_password       = "your-secure-password-here"
-# honcho_enable             = true  # Set to true to deploy Honcho to K3s
 

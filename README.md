@@ -1,6 +1,6 @@
 # Veverka Azure Infrastructure
 
-Terraform configuration for 3 x B2s v2 Azure VMs running nanobot, Honcho, and secondary services.
+Terraform configuration for 3 x B2s v2 Azure VMs running a K3s cluster.
 
 ## Quick Start
 
@@ -88,11 +88,6 @@ sudo journalctl -u cloudflared -n 50
 - **VAZURE2** — K3s worker node
 - **VAZURE3** — K3s worker node
 
-**Workloads:**
-- **VAZURE1** — nanobot gateway + copilot-api
-- **VAZURE2** — Honcho API + PostgreSQL + Redis (via K3s)
-- **VAZURE3** — n8n + Qdrant (via K3s)
-
 ## K3s Setup
 
 ### Step 1: Deploy VMs
@@ -117,22 +112,16 @@ sudo cat /var/lib/rancher/k3s/server/node-token
 ### Step 3: Add Token to terraform.tfvars
 
 ```hcl
-k3s_token          = "K1234567890abcdefg::server:xxx"
-postgresql_password = "your-secure-postgres-password"
-honcho_enable      = true
+k3s_token = "K1234567890abcdefg::server:xxx"
 ```
 
-### Step 4: Deploy K3s Cluster
+### Step 4: Join Workers to the Cluster
 
 ```bash
 terraform apply
 ```
 
-This will:
-- ✅ Join VAZURE2 & VAZURE3 to the K3s cluster
-- ✅ Create namespaces (`honcho`, `workflows`)
-- ✅ Set up persistent volumes for PostgreSQL & Redis
-- ✅ Generate kubeconfig
+This will join VAZURE2 & VAZURE3 to the K3s cluster.
 
 ### Verify Cluster
 

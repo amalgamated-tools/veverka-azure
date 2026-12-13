@@ -20,7 +20,7 @@ variable "ssh_public_key" {
   description = "SSH public key content (from 1Password). MUST be RSA key (Azure does not support ed25519)"
   type        = string
   sensitive   = true
-  
+
   validation {
     condition     = startswith(var.ssh_public_key, "ssh-rsa ")
     error_message = "SSH key must be RSA format (starts with 'ssh-rsa'). Azure does not support ed25519 keys."
@@ -52,16 +52,4 @@ variable "k3s_token" {
   type        = string
   sensitive   = true
   default     = ""
-}
-
-variable "postgresql_password" {
-  description = "PostgreSQL password for Honcho database"
-  type        = string
-  sensitive   = true
-}
-
-variable "honcho_enable" {
-  description = "Enable Honcho deployment to K3s"
-  type        = bool
-  default     = false
 }
