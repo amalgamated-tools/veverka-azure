@@ -40,31 +40,9 @@ resource "azurerm_network_security_group" "veverka" {
   location            = azurerm_resource_group.veverka.location
   resource_group_name = azurerm_resource_group.veverka.name
 
-  # Allow HTTP inbound
-  security_rule {
-    name                       = "AllowHTTP"
-    priority                   = 101
-    direction                  = "Inbound"
-    access                     = "Allow"
-    protocol                   = "Tcp"
-    source_port_range          = "*"
-    destination_port_range     = "80"
-    source_address_prefix      = "*"
-    destination_address_prefix = "*"
-  }
-
-  # Allow HTTPS inbound
-  security_rule {
-    name                       = "AllowHTTPS"
-    priority                   = 102
-    direction                  = "Inbound"
-    access                     = "Allow"
-    protocol                   = "Tcp"
-    source_port_range          = "*"
-    destination_port_range     = "443"
-    source_address_prefix      = "*"
-    destination_address_prefix = "*"
-  }
+  # No inbound rules: SSH is over Tailscale, public web traffic arrives via
+  # the Cloudflare Tunnel (outbound). Azure's default rules still allow
+  # traffic within the VNet, which K3s needs between nodes.
 
   # Allow outbound all (default)
   security_rule {
