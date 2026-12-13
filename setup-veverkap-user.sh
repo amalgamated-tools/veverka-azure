@@ -60,6 +60,10 @@ if [ -f /etc/rancher/k3s/k3s.yaml ]; then
     sudo install -d -m 700 -o veverkap -g veverkap /home/veverkap/.kube
     sudo sed "s/127.0.0.1/$(hostname)/g" /etc/rancher/k3s/k3s.yaml \
         | sudo install -m 600 -o veverkap -g veverkap /dev/stdin /home/veverkap/.kube/config
+    # k3s's bundled kubectl defaults to the root-only /etc/rancher/k3s/k3s.yaml
+    if ! sudo grep -q '^export KUBECONFIG=' /home/veverkap/.bashrc; then
+        echo 'export KUBECONFIG=$HOME/.kube/config' | sudo tee -a /home/veverkap/.bashrc > /dev/null
+    fi
 fi
 
 echo "✅ User ready"
