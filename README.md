@@ -145,7 +145,7 @@ KUBECONFIG=~/.kube/config-azure kubectl get ns
 ## Files
 
 - `main.tf` — Resource definitions
-- `variables.tf` — Input variables (vm_count, vm_size, location)
+- `variables.tf` — Input variables (vm_names, vm_size, vm_sizes, location)
 - `outputs.tf` — Output values (IPs, resource IDs)
 - `terraform.tfvars` — Local variable overrides (excluded from git)
 

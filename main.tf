@@ -95,7 +95,7 @@ resource "azurerm_linux_virtual_machine" "veverka" {
   name                = each.value
   location            = azurerm_resource_group.veverka.location
   resource_group_name = azurerm_resource_group.veverka.name
-  size                = var.vm_size
+  size                = lookup(var.vm_sizes, each.value, var.vm_size)
 
   # Azure enables this on its own; without this the plan shows drift on every run.
   lifecycle {

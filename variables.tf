@@ -5,9 +5,18 @@ variable "vm_names" {
 }
 
 variable "vm_size" {
-  description = "Azure VM size"
+  description = "Default Azure VM size, for VMs not listed in vm_sizes"
   type        = string
-  default     = "Standard_B2s_v2"
+  default     = "Standard_B2als_v2" # 2 vCPU, 4 GB, ~$27/mo
+}
+
+variable "vm_sizes" {
+  description = "Per-VM size overrides, keyed by VM name"
+  type        = map(string)
+  default = {
+    # K3s server: control plane needs the extra memory. 2 vCPU, 8 GB, ~$55/mo
+    VAZURE1 = "Standard_B2as_v2"
+  }
 }
 
 variable "location" {
