@@ -4,10 +4,11 @@
 #
 # Usage: k8s/setup.sh [all|cloudflare|tailscale]   (default: all)
 #
-# Secrets are read from 1Password; override the references with env vars:
-#   CF_TUNNEL_TOKEN_REF   default op://Private/veverka-azure Cloudflare Tunnel/credential
-#   TS_CLIENT_ID_REF      default op://Private/veverka-azure Tailscale Operator/username
-#   TS_CLIENT_SECRET_REF  default op://Private/veverka-azure Tailscale Operator/credential
+# Secrets are read from 1Password by item ID ("veverka-azure Cloudflare Tunnel"
+# and "console.tailscale.com API Key"); override the references with env vars:
+#   CF_TUNNEL_TOKEN_REF   default op://Private/7f2wrad5ijtodbhldgrx6a4hwe/credential
+#   TS_CLIENT_ID_REF      default op://Private/6fttredh3utgo6p2wnfbzrkyam/username
+#   TS_CLIENT_SECRET_REF  default op://Private/6fttredh3utgo6p2wnfbzrkyam/credential
 set -euo pipefail
 
 TARGET="${1:-all}"
@@ -15,9 +16,9 @@ case "$TARGET" in all|cloudflare|tailscale) ;; *) echo "usage: $0 [all|cloudflar
 
 CONTEXT="${KUBE_CONTEXT:-vazure}"
 export OP_ACCOUNT="${OP_ACCOUNT:-my.1password.com}"
-CF_TUNNEL_TOKEN_REF="${CF_TUNNEL_TOKEN_REF:-op://Private/veverka-azure Cloudflare Tunnel/credential}"
-TS_CLIENT_ID_REF="${TS_CLIENT_ID_REF:-op://Private/veverka-azure Tailscale Operator/username}"
-TS_CLIENT_SECRET_REF="${TS_CLIENT_SECRET_REF:-op://Private/veverka-azure Tailscale Operator/credential}"
+CF_TUNNEL_TOKEN_REF="${CF_TUNNEL_TOKEN_REF:-op://Private/7f2wrad5ijtodbhldgrx6a4hwe/credential}"
+TS_CLIENT_ID_REF="${TS_CLIENT_ID_REF:-op://Private/6fttredh3utgo6p2wnfbzrkyam/username}"
+TS_CLIENT_SECRET_REF="${TS_CLIENT_SECRET_REF:-op://Private/6fttredh3utgo6p2wnfbzrkyam/credential}"
 TS_OPERATOR_VERSION="1.106.5"
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
