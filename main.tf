@@ -40,19 +40,6 @@ resource "azurerm_network_security_group" "veverka" {
   location            = azurerm_resource_group.veverka.location
   resource_group_name = azurerm_resource_group.veverka.name
 
-  # Allow SSH inbound
-  security_rule {
-    name                       = "AllowSSH"
-    priority                   = 100
-    direction                  = "Inbound"
-    access                     = "Allow"
-    protocol                   = "Tcp"
-    source_port_range          = "*"
-    destination_port_range     = "22"
-    source_address_prefix      = "*"
-    destination_address_prefix = "*"
-  }
-
   # Allow HTTP inbound
   security_rule {
     name                       = "AllowHTTP"
@@ -131,6 +118,11 @@ resource "azurerm_linux_virtual_machine" "veverka" {
   location            = azurerm_resource_group.veverka.location
   resource_group_name = azurerm_resource_group.veverka.name
   size                = var.vm_size
+
+  # Azure enables this on its own; without this the plan shows drift on every run.
+  lifecycle {
+    ignore_changes = [vm_agent_platform_updates_enabled]
+  }
 
   admin_username = "azureuser"
 
