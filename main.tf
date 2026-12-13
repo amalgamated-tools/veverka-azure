@@ -124,17 +124,6 @@ resource "azurerm_subnet_network_security_group_association" "veverka" {
   network_security_group_id = azurerm_network_security_group.veverka.id
 }
 
-# Managed disks (OS disks)
-resource "azurerm_managed_disk" "veverka" {
-  for_each             = toset(var.vm_names)
-  name                 = "${lower(each.value)}-osdisk"
-  location             = azurerm_resource_group.veverka.location
-  resource_group_name  = azurerm_resource_group.veverka.name
-  storage_account_type = "Premium_LRS"
-  create_option        = "Empty"
-  disk_size_gb         = 30
-}
-
 # Virtual machines
 resource "azurerm_linux_virtual_machine" "veverka" {
   for_each            = toset(var.vm_names)

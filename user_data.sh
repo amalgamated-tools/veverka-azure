@@ -154,7 +154,7 @@ else
 fi
 
 # Copy/update kubeconfig for veverkap user (always run this)
-if [ -f /etc/rancher/k3s/k3s.yaml ]; then
+if [ -f /etc/rancher/k3s/k3s.yaml ] && id veverkap &>/dev/null; then
   mkdir -p /home/veverkap/.kube
   cp /etc/rancher/k3s/k3s.yaml /home/veverkap/.kube/config
   sed -i "s/127.0.0.1/$VM_NAME/g" /home/veverkap/.kube/config

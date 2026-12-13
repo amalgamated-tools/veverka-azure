@@ -39,14 +39,30 @@ echo ""
 ssh azureuser@"$VM_HOST" << 'EOFCREATE'
 set -e
 
-echo "Creating veverkap user..."
-sudo useradd -m -s /bin/bash veverkap
+if id veverkap &>/dev/null; then
+    echo "veverkap user already exists, skipping creation"
+else
+    echo "Creating veverkap user..."
+    sudo useradd -m -s /bin/bash veverkap
+fi
+
+# The home dir may predate the user (e.g. created by cloud-init as root),
+# in which case useradd -m leaves it root-owned and without skel files.
+sudo cp -rn /etc/skel/. /home/veverkap/
+sudo chown -R veverkap:veverkap /home/veverkap
 
 echo "Adding veverkap to sudo and docker groups..."
 sudo usermod -aG sudo veverkap
 sudo usermod -aG docker veverkap
 
-echo "✅ User created successfully"
+if [ -f /etc/rancher/k3s/k3s.yaml ]; then
+    echo "Copying K3s kubeconfig..."
+    sudo install -d -m 700 -o veverkap -g veverkap /home/veverkap/.kube
+    sudo sed "s/127.0.0.1/$(hostname)/g" /etc/rancher/k3s/k3s.yaml \
+        | sudo install -m 600 -o veverkap -g veverkap /dev/stdin /home/veverkap/.kube/config
+fi
+
+echo "✅ User ready"
 EOFCREATE
 
 echo ""
